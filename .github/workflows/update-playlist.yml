@@ -36,7 +36,7 @@ jobs:
           EOF
 
       - name: Generate playlist
-        run: python generate_m3u.py
+        run: python Yt.py
 
       - name: Commit playlist jika berubah
         run: |
