@@ -1,4 +1,8 @@
 # Format: Nama|tvg-id|Grup|URL YouTube (pakai /live di akhir channel URL)
 # Baris yang diawali # diabaikan. Grup bebas (mis. Berita, Hiburan, Religi, Olahraga).
 Aajtak|1|News|https://www.youtube.com/live/Nq2wYlWFucg
+Abpnews|2|News|https://www.youtube.com/live/nyd-xznCpJc
+zeenews|3|News|https://www.youtube.com/live/FkwtmaSJh3k
+ndtvindia|4|News|https://www.youtube.com/live/MN8p-Vrn6G0
+news24|5|News|https://www.youtube.com/live/w_xuR0w8L18
 # EOF
