@@ -1,8 +1,23 @@
 # Format: Nama|tvg-id|Grup|URL YouTube (pakai /live di akhir channel URL)
-# Baris yang diawali # diabaikan. Grup bebas (mis. Berita, Hiburan, Religi, Olahraga).
 Aajtak|1|News|https://www.youtube.com/live/Nq2wYlWFucg
 Abpnews|2|News|https://www.youtube.com/live/nyd-xznCpJc
 zeenews|3|News|https://www.youtube.com/live/FkwtmaSJh3k
 ndtvindia|4|News|https://www.youtube.com/live/MN8p-Vrn6G0
 news24|5|News|https://www.youtube.com/live/w_xuR0w8L18
+indiatv|6|News|https://www.youtube.com/live/d82T8sGGL0k
+news18india|7|News|https://www.youtube.com/live/Io-G_aiF8HA
+tv9bharatvarsh|8|News|https://www.youtube.com/live/nSpwwcHVp80
+rbharat|9|News|https://www.youtube.com/live/6qbpkpYqLQk
+timesnownavbharat|10|News|https://www.youtube.com/live/77qMaUtV030
+newsnation|11|News|https://www.youtube.com/live/t66hAMpt9nw
+bharat24|12|News|https://www.youtube.com/live/DpKdUECgwec
+news18up|13|News|https://www.youtube.com/live/pVXYxHNwJo8
+bharatsamachar|14|News|https://www.youtube.com/live/DnWoCIJN-8o
+abpganga|15|News|https://www.youtube.com/live/_jzBUDIdsRU
+ddnews|16|News|https://www.youtube.com/live/qD6GkaU2lD0
+sansadtv1|17|News|https://www.youtube.com/live/fXlNWqFc6q8
+sansadtv2|18|News|https://www.youtube.com/live/drzF8Tldkik
+cnbcawaz|19|News|https://www.youtube.com/live/i_1g_M0JSy4
+zeebusiness|20|News|https://www.youtube.com/live/JUdawUJw2Bs
+ndtvprofit|21|News|https://www.youtube.com/live/EN-N1xhtBqU
 # EOF
