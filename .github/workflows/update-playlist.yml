@@ -2,7 +2,6 @@ name: Update M3U Playlist
 
 on:
   schedule:
-    # Jalan tiap 4 jam. Ubah sesuai kebutuhan (format cron UTC).
     - cron: "0 */4 * * *"
   workflow_dispatch: {}
 
@@ -24,7 +23,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Setup Deno (dibutuhkan yt-dlp untuk extract YouTube)
+      - name: Setup 
         uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
@@ -38,7 +37,7 @@ jobs:
       - name: Generate playlist
         run: python Yt.py
 
-      - name: Commit playlist jika berubah
+      - name: Commit playlist
         run: |
           git config user.name "playlist-bot"
           git config user.email "actions@users.noreply.github.com"
