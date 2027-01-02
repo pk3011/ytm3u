@@ -1,52 +1,37 @@
 # youtube-to-m3u8
 
-Generator playlist M3U pribadi dari channel YouTube Live publik (mis. siaran
-berita free-to-air), pakai `yt-dlp` + GitHub Actions untuk auto-refresh.
+A personal M3U playlist generator for public YouTube Live channels (e.g., free-to-air news broadcasts), using `yt-dlp` + GitHub Actions for auto-refreshing.
 
-**Catatan penggunaan:** hanya untuk channel YouTube publik/gratis yang
-memang kamu tonton sendiri. Jangan tambahkan stream berbayar atau yang
-dilindungi DRM — ini di luar cakupan tool ini dan melanggar ToS
-penyedia layanan tersebut.
+**Usage note:** For use only with public/free YouTube channels that you personally watch. Do not add paid or DRM-protected streams—doing so is outside the scope of this tool and violates the service providers' Terms of Service (ToS).
 
-## Cara kerja
+## How it works
 
-1. `channels.txt` berisi daftar channel YouTube (format
-   `Nama|tvg-id|Grup|URL`).
-2. `generate_m3u.py` memanggil `yt-dlp -g` untuk tiap channel, mengambil URL
-   HLS (`.m3u8`) langsung dari siaran live yang sedang berjalan.
-3. Hasilnya ditulis ke `playlist.m3u` dalam format M3U standar, dengan
-   `group-title` sesuai kolom Grup masing-masing channel — jadi aplikasi
-   IPTV seperti TiviMate akan otomatis mengelompokkan channel ke dalam
-   kategori tersebut (mis. "Berita", "Hiburan", "Religi").
-4. GitHub Actions (`update-playlist.yml`) menjalankan langkah 2–3 setiap
-   4 jam dan meng-commit ulang `playlist.m3u` jika berubah — karena URL
-   HLS dari YouTube kedaluwarsa setelah beberapa jam.
+1. `channels.txt` contains a list of YouTube channels (in the format `Name|tvg-id|Group|URL`).
+2. `generate_m3u.py` calls `yt-dlp -g` for each channel to retrieve the HLS (`.m3u8`) URL directly from the ongoing live stream.
+3. The output is written to `playlist.m3u` in standard M3U format, with the `group-title` attribute set according to the "Group" column for each channel. This allows IPTV applications like TiviMate to automatically organize channels into categories (e.g., "News," "Entertainment," "Religious").
+4. GitHub Actions (`update-playlist.yml`) executes steps 2–3 every 4 hours and commits any changes to `playlist.m3u`—this is necessary because YouTube HLS URLs expire after a few hours.
 
 ## Setup
 
-### 1. Buat repo di GitHub
+### 1. Create a GitHub repository
 
-Buat repository baru (bisa privat) di GitHub, lalu clone ke komputer kamu.
+Create a new repository (can be private) on GitHub, then clone it to your local machine.
 
-### 2. Salin file-file ini ke repo
+### 2. Copy the files to the repository
 
-Salin `generate_m3u.py`, `channels.txt`, `requirements.txt`, dan folder
-`.github/workflows/update-playlist.yml` ke dalam repo tersebut.
+Copy `generate_m3u.py`, `channels.txt`, `requirements.txt`, and the `.github/workflows/update-playlist.yml` file into your repository.
 
-### 3. Sesuaikan channels.txt
+### 3. Configure `channels.txt`
 
-Edit `channels.txt`, tambah/hapus baris sesuai channel YouTube Live yang
-mau kamu masukkan. Format:
+Edit `channels.txt` to add or remove entries for the YouTube Live channels you wish to include. Format:
 
 ```
-Nama Channel|tvg-id|Grup|https://www.youtube.com/channel/<CHANNEL_ID>/live
+Channel Name|tvg-id|Group|https://www.youtube.com/channel/<CHANNEL_ID>/live
 ```
 
-Kolom **Grup** bebas — ini yang menentukan kategori channel muncul di
-aplikasi IPTV (mis. `Berita`, `Hiburan`, `Religi`, `Olahraga`). Channel
-dengan nilai Grup yang sama akan dikelompokkan bersama.
+The **Group** field is flexible—it determines the category under which the channel appears in your IPTV application (e.g., `News`, `Entertainment`, `Religious`, `Sports`). Channels with the same Group value will be grouped together.
 
-### 4. Tes lokal (opsional tapi disarankan)
+### 4. Local test (optional but recommended)
 
 ```bash
 pip install -r requirements.txt
@@ -54,10 +39,9 @@ python generate_m3u.py
 cat playlist.m3u
 ```
 
-Pastikan `playlist.m3u` berisi entri dengan URL yang diawali `https://` dan
-berakhiran mengandung `.m3u8`.
+Ensure that `playlist.m3u` contains entries with URLs that begin with `https://` and end with (or contain) `.m3u8`.
 
-### 5. Push ke GitHub
+### 5. Push to GitHub
 
 ```bash
 git add .
@@ -65,98 +49,36 @@ git commit -m "Initial commit"
 git push
 ```
 
-### 6. Aktifkan Actions
+### 6. Enable Actions
 
-- Buka tab **Actions** di repo GitHub kamu, terima prompt untuk
-  mengaktifkan workflows jika muncul.
-- Buka **Settings → Actions → General → Workflow permissions**, pilih
-  **Read and write permissions** supaya job bisa commit balik ke repo.
-- Jalankan workflow sekali secara manual (tombol **Run workflow** di tab
-  Actions) untuk memastikan semuanya berjalan.
+- Open the **Actions** tab in your GitHub repository and accept the prompt to enable workflows, if it appears.
+- Go to **Settings → Actions → General → Workflow permissions** and select **Read and write permissions** so that the job can commit changes back to the repository.
+- Run the workflow manually once (using the **Run workflow** button on the Actions tab) to ensure everything is working correctly.
 
-### 7. Pakai playlist di aplikasi IPTV
+### 7. Use the playlist in an IPTV application
 
-Setelah minimal satu kali commit berhasil, playlist bisa diakses via raw
-URL:
+Once at least one successful commit has been made, the playlist can be accessed via a raw URL:
 
 ```
-https://raw.githubusercontent.com/<username>/<nama-repo>/main/playlist.m3u
+https://raw.githubusercontent.com/<username>/<repo-name>/main/playlist.m3u
 ```
 
-Masukkan URL itu ke aplikasi IPTV kamu (VLC, Tivimate, dll) sebagai sumber
-playlist. Karena workflow jalan tiap 4 jam, aplikasi IPTV akan selalu
-mengambil URL HLS yang masih segar tiap kali me-refresh playlist.
+Enter this URL into your IPTV application (VLC, Tivimate, etc.) as a playlist source. Since the workflow runs every 4 hours, your IPTV application will always retrieve fresh HLS URLs whenever the playlist is refreshed.
 
-## Menambah channel lain
+## Adding more channels
 
-Tambahkan baris baru di `channels.txt` dengan format yang sama
-(`Nama|tvg-id|Grup|URL`). Pastikan URL yang dipakai adalah channel
-YouTube publik (pakai akhiran `/live`), bukan video privat/unlisted
-atau siaran berbayar.
+Add a new line to `channels.txt` using the same format
+(`Name|tvg-id|Group|URL`). Ensure that the URL used is for a public YouTube channel (ending in `/live`), not a private/unlisted video or a paid broadcast.
 
-## Mengatur resolusi (kalau video lag)
+## If you encounter the error: "Sign in to confirm you're not a bot"
 
-Secara default playlist dibatasi maksimum 720p (diatur lewat konstanta
-`MAX_HEIGHT` di `generate_m3u.py`) supaya lebih ringan untuk perangkat
-seperti Android TV/TiviMate. Kalau masih lag, turunkan lagi nilainya
-(mis. `480`); kalau koneksi kuat dan mau kualitas lebih tinggi, naikkan
-(mis. `1080`).
+YouTube may occasionally flag IP addresses associated with GitHub Actions (or other cloud providers) as suspicious, requiring authentication before providing a stream URL. This is not a bug in the script; it requires the addition of cookies from a logged-in YouTube account.
 
-## Kalau muncul error "Sign in to confirm you're not a bot"
+**Before you begin — a note on security:** It is highly recommended to use a secondary or dedicated Google account for this purpose, rather than your primary personal account. Repeated automated extraction using an account's cookies could—though rarely—cause that account to be flagged by YouTube. If this happens to a secondary account, the impact is minimal; if it happens to your primary account, it could be quite troublesome.
 
-YouTube kadang menandai IP milik GitHub Actions (atau cloud provider lain)
-sebagai mencurigakan dan meminta autentikasi sebelum memberi URL stream.
-Ini bukan bug di script — perlu ditambahkan cookies dari akun YouTube yang
-sudah login.
-
-**Sebelum mulai — soal keamanan:** sebaiknya pakai akun Google
-kedua/khusus untuk ini, bukan akun pribadi/utama kamu. Menjalankan
-ekstraksi otomatis berulang dengan cookies suatu akun (walau jarang)
-bisa membuat akun itu kena flag oleh YouTube. Kalau itu terjadi pada
-akun sekunder, dampaknya minim; kalau itu akun utama kamu, lebih
-merepotkan.
-
-1. **Login ke YouTube** di browser pakai akun yang akan dipakai.
-2. **Export cookies dari jendela Incognito/Private, lalu jangan dipakai lagi.** Ini
-   bagian paling penting: Google merotasi cookie sesi sebagai fitur keamanan
-   begitu sesi login itu dipakai browsing secara aktif — begitu dirotasi,
-   file `cookies.txt` yang sudah di-export sebelumnya langsung tidak valid,
-   walau baru berumur beberapa jam. Supaya cookies tetap valid lebih lama:
-   - Buka ekstensi cookies-exporter, di halaman pengaturan ekstensi (chrome://extensions)
-     aktifkan **"Allow in Incognito"**.
-   - Buka jendela **Incognito/Private baru**, login ke akun YouTube tersebut
-     (atau pakai sesi yang sudah login lewat cookie import), buka
-     youtube.com, lalu export cookies dari situ.
-   - Setelah selesai export, **tutup jendela incognito itu dan jangan buka
-     sesi itu lagi** (baik di incognito maupun tab normal). Begitu sesi itu
-     dipakai lagi untuk browsing, cookies akan dirotasi lagi dan kamu harus
-     export ulang.
-   - Ekstensi yang direkomendasikan yt-dlp: [Get cookies.txt LOCALLY](https://chrome.google.com/webstore/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc)
-     untuk Chrome, atau [cookies.txt](https://addons.mozilla.org/en-US/firefox/addon/cookies-txt/)
-     untuk Firefox. Format hasil export harus Netscape — baris pertama
-     `# HTTP Cookie File` atau `# Netscape HTTP Cookie File`.
-3. **Simpan sebagai GitHub Secret**, jangan pernah commit file ini ke
-   repo:
-   - Buka repo → **Settings → Secrets and variables → Actions → New
-     repository secret**
-   - Nama: `YT_COOKIES`
-   - Value: tempel seluruh isi file `cookies.txt`
-4. Push perubahan `generate_m3u.py` dan `update-playlist.yml` yang sudah
-   mendukung cookies (lihat repo ini), lalu jalankan ulang workflow.
-5. Cookies session bisa kedaluwarsa setelah beberapa minggu/bulan (atau
-   lebih cepat kalau sesi itu tidak sengaja dipakai browsing lagi — lihat
-   catatan di atas). Kalau suatu saat workflow gagal lagi dengan pesan
-   yang sama, cukup ulangi langkah 1–3 untuk memperbarui secret
-   `YT_COOKIES`.
-
-### Alternatif jangka panjang: PO Token provider
-
-Kalau proses refresh cookies manual ini kerasa merepotkan, ada opsi yang
-lebih tahan lama: pasang **PO Token provider** (mis. plugin
-`bgutil-ytdlp-pot-provider`). Ini menjalankan layanan kecil yang membuat
-token otorisasi otomatis untuk tiap request, tanpa bergantung pada cookies
-akun yang bisa dirotasi kapan saja. Setupnya lebih rumit di awal (perlu
-menjalankan companion service terpisah di runner), tapi setelah terpasang
-biasanya jauh lebih jarang perlu campur tangan manual. Kalau tertarik,
-ini bisa jadi langkah berikutnya.
-
+1. **Log in to YouTube** in your browser using the account you intend to use.
+2. **Export your cookies from an Incognito/Private window, and do not use that window for further browsing.** This is the most critical step: as a security feature, Google rotates session cookies as soon as the session is actively used for browsing. Once rotated, any previously exported `cookies.txt` file becomes invalid, even if it was exported only a few hours prior. To ensure the cookies remain valid for longer:
+- Locate your cookie-exporter extension in the browser's extension settings page (`chrome://extensions`) and enable the option **"Allow in Incognito."** - Open a new **Incognito/Private window** and log in to the YouTube account
+(or use an existing session that is already logged in via cookie import), go to
+youtube.com, and then export the cookies from there. 
+- Once the export is complete, **close the Incognito window**
