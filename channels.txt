@@ -20,4 +20,13 @@ sansadtv2|18|News|https://www.youtube.com/live/drzF8Tldkik
 cnbcawaz|19|News|https://www.youtube.com/live/i_1g_M0JSy4
 zeebusiness|20|News|https://www.youtube.com/live/JUdawUJw2Bs
 ndtvprofit|21|News|https://www.youtube.com/live/EN-N1xhtBqU
+etnow|22|News|https://www.youtube.com/live/F2GCud8rZSY
+indiatoday|23|News|https://www.youtube.com/live/sYZtOFzM78M
+cnn|24|News|https://www.youtube.com/live/rfDx1HMvXbQ
+ndtv|25|News|https://www.youtube.com/live/tBcPXpg3Tbg
+aljazeera|26|News|https://www.youtube.com/live/gCNeDWCI0vo
+firstpost|27|News|https://www.youtube.com/live/oodur0jKIZU
+republic|28|News|https://www.youtube.com/live/ZWclWn4PdRM
+newsx|29|News|https://www.youtube.com/live/kGTb7HIlsXE
+newsxworld|30|News|https://www.youtube.com/live/j3nHssr88io
 # EOF
